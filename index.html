@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HomeFood Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hero">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200" class="hero-img">
+        <h1 id="pageTitle">HomeFood Professional</h1>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+    </div>
+
+    <div class="container">
+        <div id="adminPanel" style="display:none;">
+            <div class="stats-grid">
+                <div class="stat-card"><h3>Orders</h3><p id="statOrders">0</p></div>
+                <div class="stat-card"><h3>Sales</h3><p id="statSales">₹ 0</p></div>
+                <div class="stat-card" style="border-color:#10b981;"><h3>Profit</h3><p id="statProfit" style="color:#10b981;">₹ 0</p></div>
+            </div>
+
+            <div class="admin-box">
+                <div style="display:flex; justify-content:space-between;">
+                    <h3>➕ Add New Food Item</h3>
+                    <button onclick="resetData()" class="btn-sm">Reset Business Data</button>
+                </div>
+                <div class="admin-form">
+                    <input type="text" id="newName" placeholder="Item Name">
+                    <input type="number" id="newPrice" placeholder="Selling Price">
+                    <input type="number" id="newCost" placeholder="Base Cost">
+                    
+                    <input type="file" id="newImgFile" accept="image/*" style="font-size: 11px;">
+                    
+                    <select id="newRegion"><option>Andhra</option><option>Telangana</option></select>
+                    <select id="newCategory"><option>Breakfast</option><option>Lunch</option><option>Dinner</option></select>
+                </div>
+                <button onclick="addItem()" class="btn" style="width:100%; margin-top:10px;">Add to Menu</button>
+            </div>
+        </div>
+
+        <div class="filter-bar" style="margin-top:20px; display:flex; gap:10px;">
+            <select id="regionFilter" onchange="renderMenu()"><option value="All">All Regions</option><option>Andhra</option><option>Telangana</option></select>
+            <select id="categoryFilter" onchange="renderMenu()"><option value="All">All Categories</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option></select>
+        </div>
+
+        <div id="menu" class="menu-grid"></div>
+
+        <div class="history-box">
+            <h3>📜 Live Order History</h3>
+            <table>
+                <thead><tr><th>ID</th><th>Items</th><th>Total</th><th>Time</th></tr></thead>
+                <tbody id="historyBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div onclick="openCart()" class="cart-float">🛒 <span id="cartCount">0</span> Items</div>
+
+    <div id="cartModal" class="modal"><div class="modal-content">
+        <h2>Your Plate</h2><div id="cartList"></div><hr>
+        <h3>Total: ₹ <span id="cartTotal">0</span></h3>
+        <button onclick="showPay()" class="btn">Proceed</button>
+        <p onclick="closeModal('cartModal')" class="close-txt">Close</p>
+    </div></div>
+
+    <div id="payModal" class="modal"><div class="modal-content">
+        <h3>Payment</h3>
+        <div class="pay-grid">
+            <div class="pay-box" onclick="selectPay('GPay')"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg"></div>
+            <div class="pay-box" onclick="selectPay('PhonePe')"><img src="https://upload.wikimedia.org/wikipedia/commons/7/71/PhonePe_Logo.svg"></div>
+            <div class="pay-box" onclick="selectPay('COD')" style="grid-column:span 2;">Cash on Delivery</div>
+        </div>
+        <div id="qrArea" style="display:none;"><img id="qrImg" style="width:150px;"><br><button class="btn" onclick="finishOrder('Paid')">Paid ✅</button></div>
+        <div id="codArea" style="display:none;"><button class="btn" onclick="finishOrder('COD')">Confirm Order</button></div>
+        <p onclick="closeModal('payModal')" class="close-txt">Back</p>
+    </div></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

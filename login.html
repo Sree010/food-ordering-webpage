@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - HomeFood</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+    <div class="login-card">
+        <h2 style="color: var(--primary); font-size: 32px;">🥘 HomeFood</h2>
+        <p style="color: #64748b; margin-bottom: 25px;">Owner & User Portal</p>
+        <input type="text" id="username" class="login-input" placeholder="Username (admin/user)">
+        <input type="password" id="password" class="login-input" placeholder="Password (1234/user)">
+        <button class="btn" onclick="handleLogin()" style="width: 100%; margin-top: 15px; padding: 15px;">Sign In</button>
+        <p id="msg" style="margin-top: 15px; font-weight: 600;"></p>
+    </div>
+    <script>
+        function handleLogin() {
+            const u = document.getElementById("username").value.trim();
+            const p = document.getElementById("password").value.trim();
+            const msg = document.getElementById("msg");
+            if (u === "admin" && p === "1234") {
+                localStorage.setItem("isLoggedIn", "true");
+                localStorage.setItem("userRole", "admin");
+                window.location.href = "index.html";
+            } else if (u === "user" && p === "user") {
+                localStorage.setItem("isLoggedIn", "true");
+                localStorage.setItem("userRole", "user");
+                window.location.href = "index.html";
+            } else {
+                msg.style.color = "#ef4444";
+                msg.innerText = "❌ Credentials thappu brohh!";
+            }
+        }
+    </script>
+</body>
+</html>
